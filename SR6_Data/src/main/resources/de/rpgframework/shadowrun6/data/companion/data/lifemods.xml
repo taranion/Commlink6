@@ -5,22 +5,24 @@
 
   <lifemod id="growing_up" type="CHILDHOOD">
     <choices>
-      <choice uuid="01a266cc-e6c4-7076-b164-6a47a38ca36d" type="SKILL" options="athletics,close_combat,con,electronics,influence,outdoors,perception,stealth" />
-      <choice uuid="01a266cd-38eb-7066-a3f2-3d5d56b9b609" type="SKILL" options="athletics,close_combat,con,electronics,influence,outdoors,perception,stealth" />
-      <choice uuid="01a266cd-84f2-7245-a598-f9fb03709e13" type="SKILL" options="athletics,close_combat,con,electronics,influence,outdoors,perception,stealth" />
-      <choice uuid="01a266cd-cccd-73c0-b541-c36a53b5f40f" type="SKILL" options="athletics,close_combat,con,electronics,influence,outdoors,perception,stealth" />
-		<!-- TODO: skill selected once should not be selectable in the follow on selections -->
+      <!-- Distribute 4x 2 points -->
+      <choice uuid="01a266cc-e6c4-7076-b164-6a47a38ca36d" type="SKILL" options="athletics,close_combat,con,electronics,influence,outdoors,perception,stealth" distr="2 2 2 2"/>
       <choice uuid="01a266d1-4a9f-72ec-870d-3a4b409c1d4b" type="QUALITY" ref="POSITIVE" />
       <choice uuid="01a266d1-9115-7030-8c31-c50ef5766016" type="QUALITY" ref="NEGATIVE" />
-		<!-- TODO: choice of qualities is optional -->
 	</choices>
     <modifications>
       <valmod type="SKILL" ref="CHOICE" choice="01a266cc-e6c4-7076-b164-6a47a38ca36d" value="2" />
-      <valmod type="SKILL" ref="CHOICE" choice="01a266cd-38eb-7066-a3f2-3d5d56b9b609" value="2" />
-      <valmod type="SKILL" ref="CHOICE" choice="01a266cd-84f2-7245-a598-f9fb03709e13" value="2" />
-      <valmod type="SKILL" ref="CHOICE" choice="01a266cd-cccd-73c0-b541-c36a53b5f40f" value="2" />
-	  <itemmod type="QUALITY" ref="CHOICE" choice="01a266d1-4a9f-72ec-870d-3a4b409c1d4b" />
-	  <itemmod type="QUALITY" ref="CHOICE" choice="01a266d1-9115-7030-8c31-c50ef5766016" />
+      <selmod>
+        <allmod>
+          <!-- One positive and one negative quality -->
+          <itemmod type="QUALITY" ref="CHOICE" choice="01a266d1-4a9f-72ec-870d-3a4b409c1d4b" />
+          <itemmod type="QUALITY" ref="CHOICE" choice="01a266d1-9115-7030-8c31-c50ef5766016" />
+        </allmod>
+        <!-- just One positive quality -->
+        <itemmod type="QUALITY" ref="CHOICE" choice="01a266d1-4a9f-72ec-870d-3a4b409c1d4b" />
+        <!-- just One negative quality -->
+        <itemmod type="QUALITY" ref="CHOICE" choice="01a266d1-9115-7030-8c31-c50ef5766016" />
+      </selmod>
       <itemmod type="SKILL" ref="knowledge" id="01a266cf-8ba8-7131-b015-8bcc1e745fa9">
 		<decision choice="89ebc659-ba06-4732-b347-6b832842a55b" value="i18n.area_knowledge" />
       </itemmod>
